@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diamond Art Designer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 初期設定画面 -->
+  <section id="startScreen" class="screen">
+    <div class="start-panel">
+      <p class="eyebrow">ANCIENT MOSAIC × DIAMOND ART</p>
+      <h1>幾何学風<br>アートメーカー</h1>
+      <p class="description">
+        モザイク画のテッセラ配置を参考にした<br>
+        ダイヤモンドアート設計支援システム
+      </p>
+
+      <div class="setting-group">
+        <label for="canvasSize">キャンバスサイズ</label>
+        <select id="canvasSize">
+          <option value="119x84" data-width-mm="297" data-height-mm="210">A4横：横297mm × 縦210mm（横119 × 縦84ビーズ）</option>
+          <option value="40x28" data-width-mm="100" data-height-mm="70">横100mm × 縦70mm（横40 × 縦28ビーズ）</option>
+          <option value="109x88" data-width-mm="273" data-height-mm="220">F3：横273mm × 縦220mm（横109 × 縦88ビーズ）</option>
+          
+        </select>
+      </div>
+
+      <button id="startButton" class="primary-button">制作を開始</button>
+    </div>
+  </section>
+
+  <!-- 描画画面 -->
+  <section id="editorScreen" class="screen hidden">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DIAMOND ART DESIGNER</p>
+        <h1>キャンバス編集</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="helpButton" class="secondary-button">使い方</button>
+        <button id="blueprintButton" class="primary-button">設計図を出力</button>
+      </div>
+    </header>
+
+    <main class="editor-layout">
+      <aside class="sidebar">
+        <section class="tool-section">
+          <h2>キャンバス設定</h2>
+          <label for="editorCanvasSize">キャンバスサイズ</label>
+          <select id="editorCanvasSize">
+              <option value="119x84" data-width-mm="297" data-height-mm="210">A4横：横297mm × 縦210mm（横119 × 縦84ビーズ）</option>
+            <option value="40x28" data-width-mm="100" data-height-mm="70">横100mm × 縦70mm（横40 × 縦28ビーズ）</option>
+            <option value="109x88" data-width-mm="273" data-height-mm="220">F3：横273mm × 縦220mm（横109 × 縦88ビーズ）</option>
+            
+          </select>
+        </section>
+
+        <section class="tool-section">
+          <h2>背景</h2>
+
+          <label for="backgroundColor">背景色</label>
+          <div class="color-row">
+            <input type="color" id="backgroundColor" value="#FFFFFF">
+            <span id="backgroundColorCode">#FFFFFF</span>
+          </div>
+
+        </section>
+
+        <section class="tool-section">
+          <h2>幾何学的モチーフ配置</h2>
+          <p class="help-text">配置方式・行数・列数・図形・色を設定すると、自動的に配置されます。</p>
+
+          <label for="geometricPattern">配置方式</label>
+          <select id="geometricPattern">
+            <option value="diagonal">斜め格子</option>
+            <option value="ring">円周格子</option>
+          </select>
+
+          <label for="geometricRows">行数</label>
+          <input type="range" id="geometricRows" min="1" max="10" step="1" value="3">
+          <span id="geometricRowsValue" class="range-value">3</span>
+
+          <label for="geometricCols">列数</label>
+          <input type="range" id="geometricCols" min="1" max="10" step="1" value="4">
+          <span id="geometricColsValue" class="range-value">4</span>
+
+          <label for="geometricSpacing">格子間隔（狭い ↔ 広い）</label>
+          <input type="range" id="geometricSpacing" min="50" max="100" step="5" value="100">
+
+          <label for="geometricMotif">格子のパターンにする図形</label>
+          <select id="geometricMotif">
+            <option value="circle">円</option>
+            <option value="diamond">菱形</option>
+            <option value="leaf" selected>葉</option>
+            <option value="flower">花</option>
+          </select>
+
+          <label for="objectColor">図形の色</label>
+          <div class="color-row">
+            <input type="color" id="objectColor" value="#D9821F">
+            <span id="objectColorCode">#D9821F</span>
+          </div>
+
+          <p class="help-text geometric-note">
+            設計図では左上のモチーフを起点として隣接するモチーフへ進み、3個目以降は目安位置として表示します。
+          </p>
+        </section>
+
+        <section class="tool-section">
+          <h2>モチーフ調整</h2>
+          <p id="selectedInfo" class="selection-info">オブジェクト未選択</p>
+          <label for="selectedObjectColor">選択中のモチーフの色</label>
+          <div class="color-row">
+            <input type="color" id="selectedObjectColor" value="#D9821F" disabled>
+            <span id="selectedObjectColorCode">#D9821F</span>
+          </div>
+          <label for="motifScaleTarget">大きさの適用対象</label>
+          <select id="motifScaleTarget">
+            <option value="selected" selected>個別（選択中のモチーフ）</option>
+            <option value="all">全て</option>
+          </select>
+          <label for="motifScale">大きさ</label>
+          <input type="range" id="motifScale" min="0.5" max="2.5" step="0.1" value="0.75">
+          <span id="motifScaleValue" class="range-value">0.8倍</span>
+          <label for="motifRotationTarget">傾きの適用対象</label>
+          <select id="motifRotationTarget">
+            <option value="selected" selected>個別（選択中のモチーフ）</option>
+            <option value="all">全て</option>
+          </select>
+          <label for="motifRotation">回転</label>
+          <input type="range" id="motifRotation" min="0" max="360" step="1" value="0">
+          <span id="motifRotationValue" class="range-value">0°</span>
+          <p class="help-text">キャンバス上のモチーフをクリックして選択すると、そのモチーフの色・大きさ・傾きを個別に変更できます。</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="canvas-wrapper">
+          <canvas id="designCanvas"></canvas>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- 使い方モーダル -->
+  <div id="helpModal" class="modal hidden">
+    <div class="modal-content help-modal-content">
+      <div class="modal-header">
+        <h2>使い方</h2>
+        <button id="closeHelpButton" class="close-button" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="help-viewer">
+        <button id="helpPrevButton" class="help-nav-button" type="button" aria-label="前の説明を見る">‹</button>
+
+        <div class="help-image-area">
+          <!--
+            使い方画像の挿入
+          -->
+          <img
+            id="helpImage1"
+            class="help-image active"
+            src="ダイヤモンドメーカー使い方-01.png"
+            alt="使い方 1：キャンバス画面のモチーフ配置"
+          >
+          <img
+            id="helpImage2"
+            class="help-image"
+            src="ダイヤモンドメーカー使い方-02.png"
+            alt="使い方 2：設計図出力画面の説明"
+          >
+        </div>
+
+        <button id="helpNextButton" class="help-nav-button" type="button" aria-label="次の説明を見る">›</button>
+      </div>
+
+      <div class="help-page-controls" aria-label="使い方のページ切り替え">
+        <button id="helpPage1Button" class="help-page-button active" type="button">1</button>
+        <span class="help-page-separator">/</span>
+        <button id="helpPage2Button" class="help-page-button" type="button">2</button>
+      </div>
+
+      <p id="helpPageCaption" class="modal-caption">
+        1 / 2　キャンバス画面のモチーフ配置
+      </p>
+    </div>
+  </div>
+
+  <!-- キャンバス設定変更確認モーダル -->
+  <div id="canvasConfirmModal" class="modal hidden">
+    <div class="confirm-content">
+      <div class="modal-header">
+        <h2>キャンバス設定の変更</h2>
+        <button id="closeConfirmButton" class="close-button" aria-label="閉じる">×</button>
+      </div>
+
+      <p class="confirm-message">
+        キャンバスサイズを変更すると、<strong>現在配置されているモチーフの情報が失われます。</strong>
+      </p>
+      <p class="confirm-submessage">
+        この変更を適用してもよろしいですか？
+      </p>
+
+      <div class="confirm-actions">
+        <button id="cancelCanvasChangeButton" class="secondary-button">キャンセル</button>
+        <button id="applyCanvasChangeButton" class="primary-button">変更を適用</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="blueprintLoading" class="blueprint-loading hidden" role="status" aria-live="polite">
+    <div class="blueprint-loading-card">
+      <span class="blueprint-loading-spinner" aria-hidden="true"></span>
+      <p>設計図を作成中です...</p>
+    </div>
+  </div>
+
+  <footer class="site-credit">
+    Color data: craft-color-codes by MakeBead (<a href="https://makebead.com" target="_blank" rel="noopener noreferrer">makebead.com</a>) · <a href="https://github.com/makebead/craft-color-codes" target="_blank" rel="noopener noreferrer">GitHub: MakeBead, “craft-color-codes”</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

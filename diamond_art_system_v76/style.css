@@ -1,0 +1,1373 @@
+* {
+
+  box-sizing: border-box;
+
+}
+
+html,
+
+body {
+
+  margin: 0;
+
+  width: 100%;
+
+  min-height: 100%;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+
+    "Yu Gothic", Meiryo, sans-serif;
+
+  color: #4A2E12;
+
+  background: #FFF8E7;
+
+}
+
+body {
+
+  overflow: hidden;
+
+}
+
+button,
+
+select,
+
+input {
+
+  font: inherit;
+
+}
+
+button {
+
+  cursor: pointer;
+
+}
+
+.screen {
+
+  width: 100vw;
+
+  min-height: 100vh;
+
+}
+
+.hidden {
+
+  display: none !important;
+
+}
+
+/* -------------------------
+
+   開始画面
+
+------------------------- */
+
+#startScreen {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 30px;
+
+  background:
+
+    radial-gradient(circle at 50% 35%, rgba(217, 140, 28, 0.12), transparent 32%),
+
+    #FFF8E7;
+
+}
+
+.start-panel {
+
+  width: min(560px, 92vw);
+
+  padding: 64px 58px;
+
+  text-align: center;
+
+  background: rgba(255, 252, 241, 0.95);
+
+  border: 1px solid #E9D49F;
+
+  box-shadow: 0 18px 50px rgba(74, 46, 18, 0.10);
+
+}
+
+.eyebrow {
+
+  margin: 0 0 10px;
+
+  color: #C97816;
+
+  font-size: 12px;
+
+  letter-spacing: 0.18em;
+
+  font-weight: 700;
+
+}
+
+.start-panel h1,
+
+.topbar h1 {
+
+  margin: 0;
+
+  font-family: "Hiragino Kaku Gothic ProN", serif;
+
+  font-weight: 500;
+
+  letter-spacing: 0.04em;
+
+}
+
+.start-panel h1 {
+
+  font-size: clamp(32px, 5vw, 48px);
+
+}
+
+.description {
+
+  margin: 24px 0 42px;
+
+  line-height: 1.9;
+
+  color: #71501F;
+
+}
+
+.setting-group {
+
+  margin-bottom: 28px;
+
+  text-align: left;
+
+}
+
+.setting-group label,
+
+.tool-section label {
+
+  display: block;
+
+  margin: 0 0 8px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  color: #684214;
+
+}
+
+select {
+
+  width: 100%;
+
+  padding: 11px 12px;
+
+  border: 1px solid #E4C77E;
+
+  border-radius: 4px;
+
+  background: #FFFCF1;
+
+  color: #4A2E12;
+
+  outline: none;
+
+}
+
+select:focus {
+
+  border-color: #C97816;
+
+}
+
+.primary-button,
+
+.secondary-button,
+
+.danger-button {
+
+  border-radius: 4px;
+
+  padding: 11px 18px;
+
+  border: 1px solid transparent;
+
+  transition: 0.2s ease;
+
+}
+
+.primary-button {
+
+  background: #C96D10;
+
+  color: #fff;
+
+  border-color: #C96D10;
+
+}
+
+.primary-button:hover {
+
+  background: #A85408;
+
+}
+
+.secondary-button {
+
+  background: #FFFCF1;
+
+  color: #70451B;
+
+  border-color: #E4C77E;
+
+}
+
+.secondary-button:hover {
+
+  background: #F8EBC7;
+
+}
+
+.danger-button {
+
+  margin-top: 8px;
+
+  background: #FFFCF1;
+
+  color: #A64F12;
+
+  border-color: #E8C48A;
+
+}
+
+.danger-button:hover {
+
+  background: #FCEBD1;
+
+}
+
+.full-width {
+
+  width: 100%;
+
+}
+
+/* -------------------------
+
+   編集画面
+
+------------------------- */
+
+#editorScreen {
+
+  display: flex;
+
+  flex-direction: column;
+
+  height: 100vh;
+
+  min-height: 600px;
+
+}
+
+.topbar {
+
+  height: 76px;
+
+  flex: 0 0 76px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 0 24px;
+
+  background: #FFFCF1;
+
+  border-bottom: 1px solid #E9D49F;
+
+}
+
+.topbar h1 {
+
+  font-size: 22px;
+
+}
+
+.topbar-actions {
+
+  display: flex;
+
+  gap: 8px;
+
+}
+
+.editor-layout {
+
+  display: grid;
+
+  grid-template-columns: 280px minmax(0, 1fr);
+
+  min-height: 0;
+
+  flex: 1;
+
+}
+
+.sidebar {
+
+  overflow-y: auto;
+
+  padding: 20px;
+
+  background: #FFFCF4;
+
+  border-right: 1px solid #F1E7D2;
+
+}
+
+.tool-section {
+
+  padding-bottom: 20px;
+
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid #F2E9D6;
+
+}
+
+.tool-section:last-child {
+
+  border-bottom: none;
+
+}
+
+.tool-section h2 {
+
+  margin: 0 0 14px;
+
+  font-size: 15px;
+
+  letter-spacing: 0.05em;
+
+}
+
+.tool-section label:not(:first-child) {
+
+  margin-top: 16px;
+
+}
+
+.color-row {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+}
+
+#backgroundColor,
+
+#objectColor,
+
+#selectedObjectColor {
+
+  width: 48px;
+
+  height: 36px;
+
+  padding: 2px;
+
+  border: 1px solid #E4C77E;
+
+  background: #fff;
+
+  cursor: pointer;
+
+}
+
+#selectedObjectColor:disabled {
+
+  cursor: default;
+
+  opacity: 0.65;
+
+}
+
+#backgroundColorCode,
+
+#objectColorCode,
+
+#selectedObjectColorCode {
+
+  font-family: monospace;
+
+  font-size: 13px;
+
+}
+
+.help-text {
+
+  margin: 0 0 14px;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  color: #765321;
+
+}
+
+.motif-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px;
+
+  margin-bottom: 12px;
+
+}
+
+.motif-button {
+
+  padding: 10px 6px;
+
+  background: #FFFCF1;
+
+  color: #70451B;
+
+  border: 1px solid #E4C77E;
+
+  border-radius: 4px;
+
+}
+
+.motif-button.selected {
+
+  background: #F1D488;
+
+  border-color: #C97816;
+
+}
+
+input[type="range"] {
+
+  width: 100%;
+
+  accent-color: #C96D10;
+
+}
+
+.selection-info {
+
+  margin: 14px 0 0;
+
+  font-size: 12px;
+
+  color: #765321;
+
+}
+
+.future-list {
+
+  margin: 0;
+
+  padding-left: 18px;
+
+  color: #765321;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+
+}
+
+.workspace {
+
+  min-width: 0;
+
+  min-height: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 22px;
+
+  background: #FFFEFA;
+
+}
+
+.canvas-wrapper {
+
+  min-width: 0;
+
+  min-height: 0;
+
+  flex: 1;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  overflow: hidden;
+
+  padding: 14px;
+
+  background: #FFFAEE;
+
+  border: 1px solid #F0E4CA;
+
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+
+}
+
+#designCanvas {
+
+  display: block;
+
+  max-width: 100%;
+
+  max-height: 100%;
+
+  width: auto;
+
+  height: auto;
+
+  background: white;
+
+  box-shadow: 0 10px 30px rgba(74, 46, 18, 0.18);
+
+  touch-action: none;
+
+}
+
+/* -------------------------
+
+   モーダル
+
+------------------------- */
+
+.modal {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 24px;
+
+  background: rgba(104, 66, 20, 0.55);
+
+}
+
+.modal-content,
+
+.confirm-content {
+
+  width: min(820px, 94vw);
+
+  max-height: 92vh;
+
+  overflow: auto;
+
+  background: #FFFCF1;
+
+  border: 1px solid #E9D49F;
+
+  box-shadow: 0 20px 60px rgba(104, 66, 20, 0.25);
+
+}
+
+.confirm-content {
+
+  width: min(520px, 94vw);
+
+  padding-bottom: 24px;
+
+}
+
+.modal-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 18px 22px;
+
+  border-bottom: 1px solid #E9D49F;
+
+}
+
+.modal-header h2 {
+
+  margin: 0;
+
+  font-size: 20px;
+
+  font-weight: 600;
+
+}
+
+.close-button {
+
+  width: 36px;
+
+  height: 36px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #70451B;
+
+  font-size: 28px;
+
+  line-height: 1;
+
+}
+
+.close-button:hover {
+
+  background: #F8EBC7;
+
+}
+
+#helpImage {
+
+  display: block;
+
+  width: min(760px, 90%);
+
+  height: auto;
+
+  margin: 24px auto 12px;
+
+  border: 1px solid #E9D49F;
+
+}
+
+.modal-caption {
+
+  margin: 0 24px 24px;
+
+  text-align: center;
+
+  font-size: 12px;
+
+  color: #765321;
+
+}
+
+.confirm-message,
+
+.confirm-submessage {
+
+  margin: 24px 28px 0;
+
+  line-height: 1.8;
+
+  color: #684214;
+
+}
+
+.confirm-message strong {
+
+  color: #A64F12;
+
+}
+
+.confirm-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin: 24px 28px 0;
+
+}
+
+/* 小さい画面 */
+
+@media (max-width: 850px) {
+
+  .editor-layout {
+
+    grid-template-columns: 230px minmax(0, 1fr);
+
+  }
+
+  .sidebar {
+
+    padding: 14px;
+
+  }
+
+  .workspace {
+
+    padding: 12px;
+
+  }
+
+}
+/* =====================================================
+   設計図画面
+   ===================================================== */
+
+#blueprintModal {
+  z-index: 1200;
+}
+
+.blueprint-content {
+  width: min(1200px, 96vw);
+  max-height: 94vh;
+  overflow: auto;
+  background: #FFFCF1;
+  border: 1px solid #E9D49F;
+  box-shadow: 0 20px 60px rgba(104, 66, 20, 0.28);
+}
+
+.blueprint-subtitle {
+  margin: 5px 0 0;
+  color: #765321;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.blueprint-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
+  border-bottom: 1px solid #E9D49F;
+  background: #F8EDCF;
+}
+
+.blueprint-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #684214;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.blueprint-legend b {
+  color: #C96D10;
+}
+
+.blueprint-canvas-wrapper {
+  margin: 20px;
+  padding: 14px;
+  overflow: auto;
+  background: #E4CB8B;
+  border: 1px solid #D8B86D;
+  text-align: center;
+}
+
+#blueprintCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(74, 46, 18, 0.16);
+}
+
+.blueprint-note {
+  margin: 0 22px 22px;
+  padding: 12px 14px;
+  background: #F8EBC7;
+  border-left: 3px solid #C97816;
+  color: #684214;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .blueprint-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .blueprint-canvas-wrapper {
+    margin: 12px;
+  }
+
+  .blueprint-note {
+    margin: 0 12px 12px;
+  }
+}
+
+
+/* =====================================================
+   v7：横長キャンバスの表示
+   ===================================================== */
+
+#designCanvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* 設計図も内部2倍解像度をCSS上で論理サイズに戻して表示 */
+#blueprintCanvas {
+  image-rendering: auto;
+}
+
+/* v24 幾何学配置UI */
+.geometric-actions { display: grid; gap: 8px; margin-top: 10px; }
+.range-value { display: block; margin-top: -4px; margin-bottom: 8px; font-size: 0.85rem; color: #765321; }
+.geometric-note { margin-top: 10px; }
+.checkbox-row { display:flex; align-items:center; gap:8px; font-size:0.9rem; }
+.checkbox-row input { width:auto; }
+
+/* -------------------------
+   使い方画像ビューア（v39）
+------------------------- */
+
+.help-modal-content {
+  width: min(1100px, 94vw);
+}
+
+.help-viewer {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 16px 8px;
+}
+
+.help-image-area {
+  min-height: 360px;
+  max-height: 72vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.help-image {
+  display: none;
+  max-width: 100%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  border: 1px solid #E9D49F;
+  background: #fff;
+}
+
+.help-image.active {
+  display: block;
+}
+
+.help-nav-button {
+  width: 44px;
+  height: 64px;
+  border: 1px solid #E9D49F;
+  border-radius: 6px;
+  background: #F8EDCF;
+  color: #70451B;
+  font-size: 38px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-nav-button:hover {
+  background: #F3E1B1;
+}
+
+.help-nav-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.help-page-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.help-page-button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #E4C77E;
+  border-radius: 5px;
+  background: #FFFCF1;
+  color: #684214;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.help-page-button:hover,
+.help-page-button.active {
+  background: #F1D488;
+  font-weight: 600;
+}
+
+.help-page-separator {
+  color: #765321;
+}
+
+@media (max-width: 700px) {
+  .help-viewer {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .help-nav-button {
+    width: 36px;
+    height: 54px;
+    font-size: 30px;
+  }
+
+  .help-image-area {
+    min-height: 240px;
+    max-height: 65vh;
+  }
+
+  .help-image {
+    max-height: 65vh;
+  }
+}
+
+
+/* v41：DMC必要数表 */
+.blueprint-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dmc-summary-wrapper {
+  margin-top: 0;
+}
+
+#dmcSummaryCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+  background: #FFFCF1;
+  box-shadow: 0 8px 25px rgba(74, 46, 18, 0.16);
+}
+
+@media (max-width: 850px) {
+  .blueprint-toolbar-actions {
+    justify-content: flex-start;
+  }
+}
+
+
+/* 設計図生成中の待機画面 */
+.blueprint-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 248, 231, 0.92);
+  backdrop-filter: blur(3px);
+}
+
+.blueprint-loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-width: 260px;
+  padding: 32px 40px;
+  border: 1px solid rgba(104, 66, 20, 0.16);
+  border-radius: 18px;
+  background: #FFFCF1;
+  box-shadow: 0 18px 50px rgba(74, 46, 18, 0.16);
+}
+
+.blueprint-loading-card p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.blueprint-loading-spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid rgba(104, 66, 20, 0.2);
+  border-top-color: #D47A17;
+  border-radius: 50%;
+  animation: blueprint-loading-spin 0.8s linear infinite;
+}
+
+@keyframes blueprint-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+
+/* v56：幾何学風の整ったUI。既存のブラウン系配色を維持。 */
+html,
+body,
+button,
+select,
+input {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", Meiryo, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  letter-spacing: 0.015em;
+}
+
+.start-panel {
+  position: relative;
+  padding: 56px 58px;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(74, 46, 18, 0.10);
+}
+
+.start-panel::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 28px;
+  height: 28px;
+  border-top: 1px solid #E9D49F;
+  border-right: 1px solid #E9D49F;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid #E9D49F;
+  letter-spacing: 0.16em;
+}
+
+.start-panel h1,
+.topbar h1,
+.tool-section h2,
+.modal-header h2 {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  letter-spacing: 0.025em;
+}
+
+.start-panel h1 {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.description {
+  line-height: 1.8;
+}
+
+.setting-group label,
+.tool-section label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+select {
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  min-height: 40px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition: background-color 0.16s ease, border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.start-panel .primary-button {
+  min-height: 46px;
+}
+
+button:not(:disabled):hover {
+  transform: none;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #C97816;
+  outline-offset: 2px;
+}
+
+.topbar {
+  height: 72px;
+  flex-basis: 72px;
+  padding-inline: 24px;
+}
+
+.topbar h1 {
+  font-weight: 600;
+}
+
+.topbar-actions {
+  gap: 8px;
+}
+
+.sidebar {
+  padding: 16px;
+}
+
+
+.tool-section {
+  padding: 0 0 18px;
+  margin: 0 0 18px;
+  border: 0;
+  border-bottom: 1px solid #E5CC91;
+  border-radius: 0;
+  background: transparent;
+}
+
+.tool-section:last-child {
+  border-bottom: 0;
+}
+
+.tool-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+.tool-section label:not(:first-child) {
+  margin-top: 14px;
+}
+
+.help-text,
+.geometric-note {
+  line-height: 1.65;
+}
+
+.motif-grid {
+  gap: 6px;
+}
+
+.motif-button {
+  min-height: 40px;
+  padding: 8px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.motif-button.selected {
+  box-shadow: inset 0 0 0 1px #C97816;
+}
+
+#backgroundColor,
+#objectColor,
+#selectedObjectColor {
+  border-radius: 3px;
+}
+
+#backgroundColorCode,
+#objectColorCode,
+#selectedObjectColorCode,
+.range-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.range-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  text-align: right;
+}
+
+input[type="range"] {
+  cursor: pointer;
+}
+
+.workspace {
+  padding: 20px;
+}
+
+.canvas-wrapper {
+  padding: 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+#designCanvas {
+  border-radius: 0;
+}
+
+.modal-content,
+.confirm-content,
+.blueprint-content {
+  border-radius: 8px;
+}
+
+.modal-header {
+  padding: 16px 20px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.close-button {
+  border-radius: 4px;
+}
+
+.blueprint-toolbar {
+  padding: 12px 20px;
+}
+
+.blueprint-toolbar-actions {
+  gap: 6px;
+}
+
+.blueprint-canvas-wrapper {
+  border-radius: 4px;
+}
+
+.blueprint-note {
+  border-radius: 0;
+  line-height: 1.7;
+}
+
+.help-nav-button,
+.help-page-button {
+  border-radius: 4px;
+}
+
+.blueprint-loading-card {
+  border-radius: 8px;
+}
+
+@media (max-width: 850px) {
+  .sidebar {
+    padding: 12px;
+  }
+
+  .workspace {
+    padding: 12px;
+  }
+
+  .topbar {
+    height: 68px;
+    flex-basis: 68px;
+    padding-inline: 16px;
+  }
+}
+
+
+/* v57：見出し番号を外す */
+.tool-section h2::before {
+  content: none;
+  display: none;
+}
+
+
+/* v64：キャンバス編集画面を白に近い淡い色へ調整 */
+#editorScreen .sidebar {
+  background: #FFFCF4;
+}
+
+#editorScreen .workspace {
+  background: #FFFEFA;
+}
+
+#editorScreen .canvas-wrapper {
+  background: #FFFAEE;
+  border-color: #F0E4CA;
+}
+
+#editorScreen .tool-section {
+  border-bottom-color: #F2E9D6;
+}
+
+#editorScreen .tool-section:last-child {
+  border-bottom-color: transparent;
+}
+
+#editorScreen .motif-button.selected {
+  background: #FFF5DA;
+}
+
+
+/* Color data attribution */
+.site-credit {
+  position: fixed;
+  z-index: 5;
+  right: 12px;
+  bottom: 8px;
+  left: 12px;
+  color: #7a684e;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.site-credit a {
+  color: inherit;
+}
+
+@media (max-width: 600px) {
+  .site-credit {
+    font-size: 10px;
+  }
+}
